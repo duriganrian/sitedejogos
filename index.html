@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundição Moreno | Sistema Corporativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="login-screen" class="login-shell">
+    <section class="brand-panel">
+      <p class="eyebrow">Sistema ERP / MES</p>
+      <h1>Fundição Moreno</h1>
+      <p class="brand-copy">Infraestrutura integrada para liderança, chão de fábrica, PCP, engenharia, RH, TI, vendas, recepção, ferramentaria, manutenção e prestadores.</p>
+      <div class="brand-metrics" aria-label="Indicadores principais">
+        <span><strong>24h</strong> operação</span>
+        <span><strong>18</strong> módulos</span>
+        <span><strong>100%</strong> rastreável</span>
+      </div>
+    </section>
+
+    <section class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow red">Acesso por cargo</p>
+      <h2 id="login-title">Entrar no sistema</h2>
+      <p>Escolha uma pessoa cadastrada para simular o login e abrir a página com permissões corretas.</p>
+
+      <label for="user-select">Pessoa / cargo</label>
+      <select id="user-select"></select>
+
+      <label for="password">Senha</label>
+      <input id="password" type="password" value="moreno123" aria-describedby="password-help">
+      <small id="password-help">Protótipo: use <strong>moreno123</strong> para todos os perfis.</small>
+
+      <button id="login-button" class="primary-button">Fazer login</button>
+      <div id="login-error" class="form-error" role="alert"></div>
+    </section>
+  </main>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="logo-block">
+        <span class="logo-mark">FM</span>
+        <div>
+          <strong>Fundição Moreno</strong>
+          <small>Portal corporativo</small>
+        </div>
+      </div>
+      <nav id="module-nav"></nav>
+      <button id="logout-button" class="ghost-button">Sair do sistema</button>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow red">Dashboard</p>
+          <h2 id="welcome-title">Bem-vindo</h2>
+          <p id="access-summary"></p>
+        </div>
+        <div class="profile-pill">
+          <span id="profile-initials">FM</span>
+          <div>
+            <strong id="profile-name"></strong>
+            <small id="profile-role"></small>
+          </div>
+        </div>
+      </header>
+
+      <section class="kpi-grid" id="kpi-grid" aria-label="Indicadores operacionais"></section>
+
+      <section class="content-grid">
+        <article class="panel modules-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Módulos liberados</p>
+              <h3 id="module-title">Visão geral</h3>
+            </div>
+            <input id="module-filter" type="search" placeholder="Filtrar módulo, área ou descrição">
+          </div>
+          <div id="module-list" class="module-list"></div>
+        </article>
+
+        <article class="panel notification-panel">
+          <div class="panel-header compact">
+            <div>
+              <p class="eyebrow">Notificações</p>
+              <h3>Alertas em tempo real</h3>
+            </div>
+            <span id="notification-count" class="badge">0</span>
+          </div>
+          <div id="notifications" class="notifications"></div>
+        </article>
+      </section>
+
+      <section class="panel crud-panel" aria-labelledby="crud-title">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">CRUD operacional</p>
+            <h3 id="crud-title">Registros da empresa</h3>
+          </div>
+          <input id="record-filter" type="search" placeholder="Filtrar registros">
+        </div>
+
+        <form id="record-form" class="record-form">
+          <input id="record-title" required placeholder="Título do registro">
+          <select id="record-area" required></select>
+          <select id="record-priority" required>
+            <option value="Alta">Alta</option>
+            <option value="Média">Média</option>
+            <option value="Baixa">Baixa</option>
+          </select>
+          <button class="primary-button" type="submit">Adicionar</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Registro</th>
+                <th>Área</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="record-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
